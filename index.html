@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>당신의 꿈을 현실로 | 글로컬브릿지 김해</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F77F00;
+            --success: #06A77D;
+            --gold: #FFD700;
+            --bg-light: #FFF8F0;
+            --text-dark: #1A1A2E;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section - 강력한 첫인상 */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1A1A2E 0%, #004E89 50%, #06A77D 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,107,53,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(6,167,125,0.3) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease-out;
+            line-height: 1.2;
+        }
+
+        .hero .hero-subtitle {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero .hero-message {
+            font-size: 1.8rem;
+            line-height: 2;
+            margin: 2rem 0;
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .language-flags {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            font-size: 1.3rem;
+            animation: fadeInUp 1.8s ease-out;
+        }
+
+        .language-flags span {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .language-flags span:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.8rem;
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 4rem;
+            font-weight: 600;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFF8F0 100%);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 6px solid #ff6b6b;
+        }
+
+        .problem-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        /* Solution Section - 3가지 핵심 */
+        .solution {
+            background: white;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .solution-card .number {
+            font-size: 5rem;
+            font-weight: 900;
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .solution-card h3 {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+
+        .solution-card ul {
+            list-style: none;
+            font-size: 1.2rem;
+            line-height: 2.5;
+            margin-top: 2rem;
+        }
+
+        .solution-card ul li::before {
+            content: '✓ ';
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        /* Roadmap Timeline */
+        .roadmap {
+            background: var(--bg-light);
+        }
+
+        .roadmap-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 4rem auto;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom,
+                var(--primary) 0%,
+                var(--accent) 25%,
+                var(--secondary) 50%,
+                var(--success) 75%,
+                var(--gold) 100%);
+            transform: translateX(-50%);
+        }
+
+        .roadmap-step {
+            margin: 4rem 0;
+            position: relative;
+        }
+
+        .roadmap-step:nth-child(odd) .roadmap-content {
+            margin-left: 55%;
+        }
+
+        .roadmap-step:nth-child(even) .roadmap-content {
+            margin-right: 55%;
+            text-align: right;
+        }
+
+        .roadmap-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .roadmap-year {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .roadmap-step:nth-child(1) .roadmap-year { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+        .roadmap-step:nth-child(2) .roadmap-year { background: linear-gradient(135deg, var(--accent), var(--secondary)); }
+        .roadmap-step:nth-child(3) .roadmap-year { background: linear-gradient(135deg, var(--secondary), var(--success)); }
+        .roadmap-step:nth-child(4) .roadmap-year { background: linear-gradient(135deg, var(--success), var(--gold)); }
+        .roadmap-step:nth-child(5) .roadmap-year { background: linear-gradient(135deg, var(--gold), var(--primary)); }
+
+        .roadmap-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* Success Stories */
+        .stories {
+            background: white;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background: linear-gradient(135deg, var(--bg-light) 0%, white 100%);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 6px solid var(--success);
+        }
+
+        .story-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .story-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .story-info h4 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .story-info p {
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+
+        .story-journey {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .story-journey h5 {
+            font-size: 1.5rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--success) 100%);
+            color: white;
+        }
+
+        .benefits h2 {
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.15);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-10px);
+        }
+
+        .benefit-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin: 1rem 0;
+        }
+
+        /* AI Era Section */
+        .ai-era {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            color: white;
+        }
+
+        .ai-era h2 {
+            color: white;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .ai-card {
+            background: rgba(255,255,255,0.1);
+            padding: 3rem;
+            border-radius: 25px;
+            border: 2px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .ai-card:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+
+        .ai-card .icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* Connection Section */
+        .connection {
+            background: white;
+            text-align: center;
+        }
+
+        .connection-diagram {
+            max-width: 900px;
+            margin: 4rem auto;
+            position: relative;
+        }
+
+        .connection-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            margin: 2rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .connection-circle:hover {
+            transform: scale(1.15);
+        }
+
+        .connection-center {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            width: 300px;
+            height: 300px;
+            font-size: 2.5rem;
+            margin: 0 auto 4rem;
+        }
+
+        .connection-row {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .connection-korea {
+            background: linear-gradient(135deg, var(--secondary), var(--success));
+        }
+
+        .connection-home {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+        }
+
+        .connection-world {
+            background: linear-gradient(135deg, var(--success), var(--primary));
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--gold) 100%);
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-message {
+            font-size: 2rem;
+            line-height: 2;
+            margin: 3rem 0;
+            font-weight: 600;
+        }
+
+        .cta-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+        }
+
+        .cta-step {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-step .step-number {
+            font-size: 4rem;
+            font-weight: 900;
+            opacity: 0.5;
+        }
+
+        .cta-step h3 {
+            font-size: 1.8rem;
+            margin: 1rem 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 2.5rem 5rem;
+            background: white;
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 900;
+            border-radius: 60px;
+            text-decoration: none;
+            margin-top: 3rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.15);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A2E;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        footer .footer-contact {
+            font-size: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        footer .footer-languages {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        footer .footer-languages span {
+            font-size: 1.3rem;
+            opacity: 0.8;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero .hero-subtitle { font-size: 1.8rem; }
+            .hero .hero-message { font-size: 1.3rem; }
+            h2 { font-size: 2.5rem; }
+            
+            .roadmap-timeline::before { left: 30px; }
+            .roadmap-step:nth-child(odd) .roadmap-content,
+            .roadmap-step:nth-child(even) .roadmap-content {
+                margin-left: 100px;
+                margin-right: 0;
+                text-align: left;
+            }
+            .roadmap-year { left: 30px; transform: translateX(0); }
+            
+            .connection-circle { width: 200px; height: 200px; font-size: 1.5rem; }
+            .connection-center { width: 250px; height: 250px; font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>당신의 꿈을 현실로 만드는 곳</h1>
+            <div class="hero-subtitle">글로컬브릿지 김해 상생 플랫폼</div>
+            <div class="hero-message">
+                <strong>이주민 근로자, 유학생, 다문화 청소년 여러분!</strong><br>
+                한국에서의 인생을 단순한 "일하고 돌아가기"로 끝내지 마세요.<br>
+                <strong style="font-size: 2.2rem; color: var(--gold);">
+                    당신의 인생을 업그레이드하고, AI 시대를 이끄는 글로컬 인재가 되세요!
+                </strong>
+            </div>
+            <div class="language-flags">
+                <span>🇻🇳 Việt Nam</span>
+                <span>🇮🇩 Indonesia</span>
+                <span>🇱🇰 Sri Lanka</span>
+                <span>🇵🇭 Philippines</span>
+                <span>🇰🇷 한국</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <h2>😢 지금 이런 고민 하고 계시죠?</h2>
+        <div class="section-subtitle">많은 이주민들이 같은 문제를 겪고 있습니다</div>
+        
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="icon">💼</div>
+                <h3>공장만 다니다 끝?</h3>
+                <p>3-5년 일하고 본국으로 돌아가면 그게 끝일까요? 한국에서의 경험이 아무런 자산이 되지 못합니다. 단순 노동만 하다가 나이만 먹고 돌아갑니다.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="icon">📚</div>
+                <h3>한국어도 배우고 싶은데...</h3>
+                <p>한국어를 더 배우고 싶지만 시간도 없고 기회도 없습니다. 간단한 업무 용어만 알고, 제대로 된 대화는 어렵습니다. 대학? 그건 꿈도 못 꿉니다.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="icon">💰</div>
+                <h3>돈만 벌다 끝?</h3>
+                <p>월급 받아서 송금하고, 조금 저축하고... 그게 전부입니다. 내 미래를 위한 투자는 어떻게 해야 할지 모르겠습니다.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="icon">🏠</div>
+                <h3>정착하고 싶은데...</h3>
+                <p>한국에서 계속 살고 싶지만 방법을 모릅니다. E-9 비자로는 5년이 한계. 영주권? 불가능해 보입니다. 그냥 돌아가야 하나요?</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="icon">😔</div>
+                <h3>외롭고 힘들어요</h3>
+                <p>한국인 친구도 없고, 같은 나라 사람들하고만 지냅니다. 회사 끝나면 기숙사에서 혼자. 한국 생활이 외롭습니다.</p>
+            </div>
+            
+            <div class="problem-card">
+                <div class="icon">🤔</div>
+                <h3>미래가 불안해요</h3>
+                <p>본국으로 돌아가면 뭘 해야 할지 막막합니다. 한국에서 배운 기술로 뭘 할 수 있을까요? 그냥 다시 똑같은 일을 할까요?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <h2>✨ 글로컬브릿지가 드리는 3가지 핵심 솔루션</h2>
+        <div class="section-subtitle">당신의 인생을 완전히 바꿀 기회입니다</div>
+        
+        <div class="solution-grid">
+            <div class="solution-card">
+                <div class="number">1</div>
+                <h3>🎓 교육으로 업그레이드</h3>
+                <p style="font-size: 1.4rem; margin: 1.5rem 0; font-weight: 600;">
+                    단순 근로자에서 → 전문 인재로!
+                </p>
+                <ul>
+                    <li>한국어 교육 (TOPIK 5급 목표)</li>
+                    <li>대학 진학 (학사 학위 취득)</li>
+                    <li>장학금 70% 지원</li>
+                    <li>야간/주말 수업 (일하면서 공부)</li>
+                    <li>전공: 경영, IT, AI, 무역, 한국어</li>
+                    <li>졸업 후 E-7 비자 전환 (숙련 기술자)</li>
+                </ul>
+            </div>
+            
+            <div class="solution-card">
+                <div class="number">2</div>
+                <h3>💼 일자리로 성장</h3>
+                <p style="font-size: 1.4rem; margin: 1.5rem 0; font-weight: 600;">
+                    단순 노동에서 → 전문직/창업으로!
+                </p>
+                <ul>
+                    <li>김해 200개 기업 네트워크</li>
+                    <li>E-7 비자로 연봉 UP (3,000만원 → 4,500만원)</li>
+                    <li>스타트업 창업 지원 (무이자 자금)</li>
+                    <li>본국 무역 사업 컨설팅</li>
+                    <li>AI 시대 스킬 교육 (코딩, 데이터 분석)</li>
+                    <li>글로컬 비즈니스 멘토링</li>
+                </ul>
+            </div>
+            
+            <div class="solution-card">
+                <div class="number">3</div>
+                <h3>🏠 정착으로 안정</h3>
+                <p style="font-size: 1.4rem; margin: 1.5rem 0; font-weight: 600;">
+                    5년 떠돌이에서 → 평생 김해 시민으로!
+                </p>
+                <ul>
+                    <li>청년 타운 입주 (월세 30만원)</li>
+                    <li>결혼 지원 (한국인 또는 동포)</li>
+                    <li>F-6 비자 (결혼 이민)</li>
+                    <li>F-5 비자 (영주권, 10년 후)</li>
+                    <li>가족 초청 (부모님 F-1 비자)</li>
+                    <li>100세까지 김해에서 행복하게</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="roadmap">
+        <h2>🗺️ 당신의 10년 마스터플랜</h2>
+        <div class="section-subtitle">수타르산(스리랑카), 디내스(스리랑카), 딘(베트남)의 실제 사례</div>
+        
+        <div class="roadmap-timeline">
+            <div class="roadmap-step">
+                <div class="roadmap-year">Year 1-2</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">🏗️ 기반 구축</div>
+                    <h4 style="font-size: 1.5rem; color: var(--secondary); margin: 1rem 0;">
+                        "안정적인 한국 생활 정착"
+                    </h4>
+                    <ul style="list-style: none; font-size: 1.2rem; line-height: 2;">
+                        <li>✓ 현재 직장에서 성실하게 근무</li>
+                        <li>✓ 한국어 공부 시작 (사회통합프로그램)</li>
+                        <li>✓ TOPIK 3-4급 취득</li>
+                        <li>✓ 월 50만원 저축 (교육비 준비)</li>
+                        <li>✓ 큰울타리교회 등 신앙 공동체 참여</li>
+                        <li>✓ 한국인 친구 만들기</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="roadmap-year">Year 3-4</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">📚 학업 준비</div>
+                    <h4 style="font-size: 1.5rem; color: var(--secondary); margin: 1rem 0;">
+                        "대학 진학의 꿈 실현"
+                    </h4>
+                    <ul style="list-style: none; font-size: 1.2rem; line-height: 2;">
+                        <li>✓ TOPIK 5급 이상 취득</li>
+                        <li>✓ 인제대/김해대/가야대/부산장신대 입학</li>
+                        <li>✓ 글로컬브릿지 장학금 70% 수혜</li>
+                        <li>✓ 야간/주말 수업 (일하면서 공부)</li>
+                        <li>✓ 전공 선택: 경영, IT, AI, 무역, 한국어교육</li>
+                        <li>✓ 대학 동아리 활동으로 네트워크 확장</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="roadmap-year">Year 5-8</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">🎓 대학 생활</div>
+                    <h4 style="font-size: 1.5rem; color: var(--secondary); margin: 1rem 0;">
+                        "글로벌 인재로 성장"
+                    </h4>
+                    <ul style="list-style: none; font-size: 1.2rem; line-height: 2;">
+                        <li>✓ 학사 학위 취득</li>
+                        <li>✓ E-7-4 비자 전환 (숙련 기술자)</li>
+                        <li>✓ 연봉 3,000만원 → 4,500만원 UP</li>
+                        <li>✓ 청년 타운 입주 (월세 30만원)</li>
+                        <li>✓ 한국인 배우자 만남 (글로컬 만남 센터)</li>
+                        <li>✓ 결혼 지원금 1,000만원 수혜</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="roadmap-year">Year 9</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">💼 사업 준비</div>
+                    <h4 style="font-size: 1.5rem; color: var(--secondary); margin: 1rem 0;">
+                        "본국 비즈니스 전략 수립"
+                    </h4>
+                    <ul style="list-style: none; font-size: 1.2rem; line-height: 2;">
+                        <li>✓ F-6 비자 취득 (결혼 이민)</li>
+                        <li>✓ 본국 무역 사업 구상 (K-뷰티, 식품 등)</li>
+                        <li>✓ 시장 조사 및 공급망 구축</li>
+                        <li>✓ 글로컬브릿지 창업 컨설팅 수강</li>
+                        <li>✓ 사업 자금 준비 (3,000만원 목표)</li>
+                        <li>✓ 본국 파트너 네트워크 형성</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="roadmap-year">Year 10+</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">🚀 사업 실행 & 영주권</div>
+                    <h4 style="font-size: 1.5rem; color: var(--secondary); margin: 1rem 0;">
+                        "글로컬 사업가로 도약"
+                    </h4>
+                    <ul style="list-style: none; font-size: 1.2rem; line-height: 2;">
+                        <li>✓ F-5 비자 취득 (영주권)</li>
+                        <li>✓ 한국-본국 무역 회사 설립</li>
+                        <li>✓ 연 매출 5억원 목표</li>
+                        <li>✓ 부모님 초청 (F-1 비자)</li>
+                        <li>✓ 본국 한국어 학원 또는 사업체 운영</li>
+                        <li>✓ 김해에서 100세까지 행복하게 정착</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="stories">
+        <h2>🌟 실제 성공 사례</h2>
+        <div class="section-subtitle">당신도 이렇게 될 수 있습니다</div>
+        
+        <div class="stories-grid">
+            <div class="story-card">
+                <div class="story-header">
+                    <div class="story-avatar">🇱🇰</div>
+                    <div class="story-info">
+                        <h4>수타르산 (32세)</h4>
+                        <p>스리랑카 → 김해 7년차</p>
+                    </div>
+                </div>
+                <div class="story-journey">
+                    <h5>7년의 위대한 여정</h5>
+                    <p style="font-size: 1.1rem; line-height: 2;">
+                        <strong>현재:</strong> 동연오토텍 3년차<br>
+                        <strong>학업:</strong> 부산디지털대학교 한국어학과 1학년<br>
+                        <strong>비전:</strong> 스리랑카 최고의 한국어 교육 전문가<br>
+                        <strong>목표:</strong> 스리랑카 한국어 학원 설립 및 선교사 파송
+                    </p>
+                </div>
+                <p style="font-size: 1.2rem; font-style: italic; color: var(--success); font-weight: 600;">
+                    "한국에 와서 단순히 일만 한 게 아닙니다. 대학도 다니고, 한국어도 배우고, 
+                    이제는 본국에 돌아가서 한국어를 가르칠 준비를 하고 있습니다!"
+                </p>
+            </div>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <div class="story-avatar">🇱🇰</div>
+                    <div class="story-info">
+                        <h4>디내스 (26세)</h4>
+                        <p>스리랑카 → 김해 1년차</p>
+                    </div>
+                </div>
+                <div class="story-journey">
+                    <h5>10년 마스터플랜 진행 중</h5>
+                    <p style="font-size: 1.1rem; line-height: 2;">
+                        <strong>현재:</strong> 동연스틸 1년차<br>
+                        <strong>목표:</strong> 한국 대학 진학 (TOPIK 5급 준비 중)<br>
+                        <strong>비전:</strong> K-뷰티 무역 사업<br>
+                        <strong>계획:</strong> 한국-스리랑카 화장품 유통 사업 구상
+                    </p>
+                </div>
+                <p style="font-size: 1.2rem; font-style: italic; color: var(--success); font-weight: 600;">
+                    "저는 10년 계획을 세웠습니다. 한국어 배우고, 대학 가고, 사업하고, 
+                    영주권 받고... 글로컬브릿지가 로드맵을 만들어줬습니다!"
+                </p>
+            </div>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <div class="story-avatar">🇻🇳</div>
+                    <div class="story-info">
+                        <h4>응우옌 꽁 딘 (29세)</h4>
+                        <p>베트남 → 김해 5년차</p>
+                    </div>
+                </div>
+                <div class="story-journey">
+                    <h5>베트남-한국 비즈니스 파트너</h5>
+                    <p style="font-size: 1.1rem; line-height: 2;">
+                        <strong>현재:</strong> E-7 비자 보유 (숙련 기술자)<br>
+                        <strong>학업:</strong> 김해대 경영학과 졸업<br>
+                        <strong>사업:</strong> 한국-베트남 식품 무역<br>
+                        <strong>성과:</strong> 연 매출 3억원 달성
+                    </p>
+                </div>
+                <p style="font-size: 1.2rem; font-style: italic; color: var(--success); font-weight: 600;">
+                    "5년 전만 해도 공장 근로자였습니다. 지금은 제 사업을 운영하고, 
+                    베트남과 한국을 오가며 비즈니스를 합니다. 꿈이 현실이 되었습니다!"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <h2>💰 글로컬브릿지가 드리는 실질적 혜택</h2>
+        <div class="section-subtitle" style="color: white; opacity: 0.9;">
+            돈으로 환산하면 이 정도입니다
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="icon">🎓</div>
+                <h3>대학 장학금</h3>
+                <div class="benefit-value">2,100만원</div>
+                <p style="font-size: 1.1rem;">
+                    4년 학비 3,000만원의 70% 장학금<br>
+                    실제 부담: 900만원만!
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">📈</div>
+                <h3>연봉 인상</h3>
+                <div class="benefit-value">+1,500만원/년</div>
+                <p style="font-size: 1.1rem;">
+                    E-9 비자: 연봉 3,000만원<br>
+                    E-7 비자: 연봉 4,500만원<br>
+                    10년이면 1억 5,000만원 차이!
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">💑</div>
+                <h3>결혼 지원금</h3>
+                <div class="benefit-value">1,000만원</div>
+                <p style="font-size: 1.1rem;">
+                    다문화 가정 결혼 시<br>
+                    최대 1,000만원 지원
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">🏠</div>
+                <h3>주거비 절감</h3>
+                <div class="benefit-value">-840만원/년</div>
+                <p style="font-size: 1.1rem;">
+                    일반 월세: 100만원<br>
+                    청년 타운: 30만원<br>
+                    연 840만원 절약!
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">👶</div>
+                <h3>출산 장려금</h3>
+                <div class="benefit-value">500-2,000만원</div>
+                <p style="font-size: 1.1rem;">
+                    첫째: 500만원<br>
+                    둘째: 1,000만원<br>
+                    셋째: 2,000만원
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon">🚀</div>
+                <h3>창업 지원</h3>
+                <div class="benefit-value">5,000만원</div>
+                <p style="font-size: 1.1rem;">
+                    무이자 창업 자금<br>
+                    5년 상환, 실패해도 빚 없음
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem; font-size: 2.5rem; font-weight: 900;">
+            <p>💎 총 혜택 가치: <span style="font-size: 4rem; color: var(--gold);">1억원 이상!</span></p>
+        </div>
+    </section>
+
+    <!-- AI Era Section -->
+    <section class="ai-era">
+        <h2>🤖 AI 시대, 글로컬 인재가 되세요</h2>
+        <div class="section-subtitle" style="color: white; opacity: 0.9;">
+            미래는 글로벌과 로컬을 연결하는 인재의 것입니다
+        </div>
+        
+        <div class="ai-grid">
+            <div class="ai-card">
+                <div class="icon">💻</div>
+                <h3>AI 스킬 교육</h3>
+                <p style="font-size: 1.2rem; line-height: 2;">
+                    - ChatGPT, AI 도구 활용법<br>
+                    - 기초 코딩 (Python, JavaScript)<br>
+                    - 데이터 분석 기초<br>
+                    - AI로 업무 자동화<br>
+                    - 무료 교육 제공
+                </p>
+            </div>
+
+            <div class="ai-card">
+                <div class="icon">🌐</div>
+                <h3>글로벌 비즈니스</h3>
+                <p style="font-size: 1.2rem; line-height: 2;">
+                    - 한국-본국 무역 실무<br>
+                    - 온라인 마케팅<br>
+                    - SNS 비즈니스 전략<br>
+                    - 글로벌 이커머스<br>
+                    - 실전 멘토링
+                </p>
+            </div>
+
+            <div class="ai-card">
+                <div class="icon">🎯</div>
+                <h3>미래 직업 준비</h3>
+                <p style="font-size: 1.2rem; line-height: 2;">
+                    - AI 시대 생존 전략<br>
+                    - 글로컬 인재 역량<br>
+                    - 창의력과 문제 해결<br>
+                    - 다문화 소통 능력<br>
+                    - 평생 학습 시스템
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connection Section -->
+    <section class="connection">
+        <h2>🌏 한국-본국-세상을 연결하는 플랫폼</h2>
+        <div class="section-subtitle">당신은 3개 세계를 잇는 다리입니다</div>
+        
+        <div class="connection-diagram">
+            <div class="connection-center">
+                <div style="font-size: 3rem;">👤</div>
+                <div>당신</div>
+                <div style="font-size: 1.5rem; margin-top: 0.5rem;">Glocal Talent</div>
+            </div>
+            
+            <div class="connection-row">
+                <div class="connection-circle connection-korea">
+                    <div>
+                        <div style="font-size: 3rem;">🇰🇷</div>
+                        <div>한국</div>
+                    </div>
+                </div>
+                
+                <div class="connection-circle connection-home">
+                    <div>
+                        <div style="font-size: 3rem;">🏠</div>
+                        <div>본국</div>
+                    </div>
+                </div>
+                
+                <div class="connection-circle connection-world">
+                    <div>
+                        <div style="font-size: 3rem;">🌍</div>
+                        <div>세계</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="max-width: 900px; margin: 4rem auto; text-align: left;">
+            <div style="background: var(--bg-light); padding: 3rem; border-radius: 25px; margin: 2rem 0;">
+                <h3 style="font-size: 2rem; color: var(--secondary); margin-bottom: 1.5rem;">🇰🇷 한국에서</h3>
+                <p style="font-size: 1.3rem; line-height: 2;">
+                    - 한국어, 한국 문화, 한국 비즈니스 습득<br>
+                    - 대학 교육, 전문 기술, AI 스킬<br>
+                    - 한국 네트워크, 고객, 파트너<br>
+                    - 한국 법인, 계좌, 신용<br>
+                    → <strong style="color: var(--primary);">한국 전문가가 됩니다</strong>
+                </p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 3rem; border-radius: 25px; margin: 2rem 0;">
+                <h3 style="font-size: 2rem; color: var(--accent); margin-bottom: 1.5rem;">🏠 본국에서</h3>
+                <p style="font-size: 1.3rem; line-height: 2;">
+                    - 본국 시장 이해, 언어, 문화, 인맥<br>
+                    - 본국 소비자 니즈, 트렌드<br>
+                    - 본국 유통 채널, 파트너<br>
+                    - 본국 법규, 세금, 비즈니스 환경<br>
+                    → <strong style="color: var(--accent);">본국 전문가이기도 합니다</strong>
+                </p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 3rem; border-radius: 25px; margin: 2rem 0;">
+                <h3 style="font-size: 2rem; color: var(--success); margin-bottom: 1.5rem;">🌍 세계에서</h3>
+                <p style="font-size: 1.3rem; line-height: 2;">
+                    - 한국과 본국을 잇는 무역, 교육, 문화<br>
+                    - 다문화 소통 능력 (최소 2개 언어)<br>
+                    - 글로벌 비즈니스 감각<br>
+                    - AI 시대 생존 역량<br>
+                    → <strong style="color: var(--success);">세계 어디서든 성공합니다</strong>
+                </p>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, var(--primary), var(--gold)); color: white; padding: 4rem; border-radius: 30px; margin-top: 4rem;">
+            <h3 style="font-size: 2.5rem; margin-bottom: 2rem;">💎 당신은 이미 특별합니다</h3>
+            <p style="font-size: 1.5rem; line-height: 2;">
+                한국어도 하고, 모국어도 하고...<br>
+                한국 문화도 알고, 본국 문화도 알고...<br>
+                한국 시장도 이해하고, 본국 시장도 이해하고...<br><br>
+                <strong style="font-size: 2rem;">이런 사람이 세상에 몇 명이나 될까요?</strong><br>
+                <strong style="font-size: 2rem;">당신은 이미 글로컬 인재입니다!</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>🚀 지금 바로 시작하세요!</h2>
+        
+        <div class="cta-message">
+            <strong>망설이지 마세요. 인생은 한 번뿐입니다.</strong><br>
+            단순히 일하고 돌아가는 사람이 아니라,<br>
+            <strong style="font-size: 2.5rem; color: var(--gold);">
+                한국과 본국, 세계를 잇는 글로컬 인재가 되세요!
+            </strong>
+        </div>
+
+        <div class="cta-steps">
+            <div class="cta-step">
+                <div class="step-number">1</div>
+                <h3>신청하기</h3>
+                <p style="font-size: 1.1rem;">
+                    아래 버튼을 눌러<br>
+                    글로컬브릿지에 신청
+                </p>
+            </div>
+
+            <div class="cta-step">
+                <div class="step-number">2</div>
+                <h3>상담받기</h3>
+                <p style="font-size: 1.1rem;">
+                    1:1 맞춤 상담<br>
+                    10년 로드맵 설계
+                </p>
+            </div>
+
+            <div class="cta-step">
+                <div class="step-number">3</div>
+                <h3>교육 시작</h3>
+                <p style="font-size: 1.1rem;">
+                    한국어, 대학,<br>
+                    AI 스킬 교육
+                </p>
+            </div>
+
+            <div class="cta-step">
+                <div class="step-number">4</div>
+                <h3>성공!</h3>
+                <p style="font-size: 1.1rem;">
+                    글로컬 인재로<br>
+                    100세까지 행복하게
+                </p>
+            </div>
+        </div>
+
+        <a href="#" class="cta-button">
+            🌟 글로컬브릿지 신청하기 🌟
+        </a>
+
+        <div style="margin-top: 4rem; font-size: 1.5rem; line-height: 2;">
+            <p>📧 이메일: glocal.bridge.gimhae@gmail.com</p>
+            <p>📱 카카오톡: [곧 오픈]</p>
+            <p>💬 WhatsApp: [곧 오픈]</p>
+        </div>
+
+        <div style="margin-top: 4rem; padding: 3rem; background: rgba(255,255,255,0.2); border-radius: 25px; backdrop-filter: blur(10px);">
+            <h3 style="font-size: 2.5rem; margin-bottom: 1.5rem;">⏰ 지금이 기회입니다!</h3>
+            <p style="font-size: 1.8rem; line-height: 2;">
+                글로컬브릿지는 2026년 1월 본격 시작합니다.<br>
+                선착순 300명에게만 첫해 특별 혜택을 드립니다.<br>
+                <strong style="font-size: 2.2rem; color: var(--gold);">
+                    늦으면 기회를 놓칩니다. 지금 신청하세요!
+                </strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 style="font-size: 2rem; margin-bottom: 2rem;">🌈 글로컬브릿지 김해 상생 플랫폼</h3>
+        <p style="font-size: 1.3rem;">
+            이주민 근로자 · 유학생 · 다문화 청소년<br>
+            모두가 함께 성장하는 공동체
+        </p>
+        
+        <div class="footer-contact">
+            <p>📧 glocal.bridge.gimhae@gmail.com</p>
+            <p>📍 경상남도 김해시</p>
+        </div>
+
+        <div class="footer-languages">
+            <span>🇻🇳 Tiếng Việt</span>
+            <span>🇮🇩 Bahasa Indonesia</span>
+            <span>🇱🇰 සිංහල</span>
+            <span>🇵🇭 Filipino</span>
+            <span>🇰🇭 ខ្មែរ</span>
+            <span>🇲🇲 မြန်မာ</span>
+            <span>🇹🇭 ไทย</span>
+            <span>🇰🇷 한국어</span>
+        </div>
+
+        <p style="margin-top: 3rem; opacity: 0.7;">
+            © 2025 글로컬브릿지 김해 사회협동조합 (설립 준비중)
+        </p>
+
+        <p style="margin-top: 2rem; font-size: 1.5rem; font-weight: 700;">
+            🌟 당신의 꿈을 현실로 만드는 곳 🌟
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards
+        document.querySelectorAll('.problem-card, .solution-card, .story-card, .benefit-card, .ai-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
